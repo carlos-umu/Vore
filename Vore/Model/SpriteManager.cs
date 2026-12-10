@@ -11,14 +11,18 @@ public class SpriteManager
 
     public static bool isLoaded = false;
 
+    /* Assets are copied next to the executable, so the game works from any folder */
+    private static string AssetPath(string fileName) =>
+        Path.Combine(AppContext.BaseDirectory, "Assets", fileName);
+
     public static void LoadSprites()
     {
         if (!isLoaded)
         {
-            playerSprite = Raylib.LoadTexture("../../../Assets/ThirdPlayer.png");
-            wallSprite = Raylib.LoadTexture("../../../Assets/Wall3.png");
-            foodSprite = Raylib.LoadTexture("../../../Assets/BlueFood.png");
-            enemySprite = Raylib.LoadTexture("../../../Assets/EnemyPlayer.png");
+            playerSprite = Raylib.LoadTexture(AssetPath("ThirdPlayer.png"));
+            wallSprite = Raylib.LoadTexture(AssetPath("Wall3.png"));
+            foodSprite = Raylib.LoadTexture(AssetPath("BlueFood.png"));
+            enemySprite = Raylib.LoadTexture(AssetPath("EnemyPlayer.png"));
             isLoaded = true;
         }
     }
